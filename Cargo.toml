@@ -1,0 +1,39 @@
+[package]
+name = "smtp-for-laravel"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+description = "An SMTP mail transport for Laravel Rust: send email through any SMTP server."
+repository = "https://github.com/teneo-be/smtp-for-laravel"
+documentation = "https://docs.rs/smtp-for-laravel"
+readme = "README.md"
+keywords = ["laravel", "smtp", "email", "mail", "transport"]
+categories = ["email", "web-programming"]
+include = ["/src", "/README.md", "/CHANGELOG.md", "/LICENSE.md"]
+
+[lib]
+name = "smtp_for_laravel"
+
+[dependencies]
+idna = "1"
+laravel = { package = "laravel-rust", version = "0.1.4", default-features = false }
+# `laravel::queue::delivery` (Refused, refused) is not reachable through the `laravel-rust` facade:
+# the facade imports it privately. The module is public in this internal crate, which the facade
+# pins to its own version, so Cargo builds one copy and the types are the same ones.
+laravel_queue = { package = "laravel-rust-queue", version = "0.1.4", default-features = false }
+lettre = { version = "0.11", default-features = false, features = ["hostname", "pool", "smtp-transport", "tokio1", "tokio1-rustls-tls"] }
+tokio = { version = "1", default-features = false, features = ["rt", "time"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+missing_debug_implementations = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+
+[dev-dependencies]
+base64 = "0.22"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "io-util", "time", "sync"] }
