@@ -145,6 +145,8 @@ MAIL_PASSWORD=your relay account password
 
 Port 587 uses STARTTLS, which this crate requires for a remote host.
 
+Prefer less configuration? [`teneo-laravel`](https://crates.io/crates/teneo-laravel) builds on this crate. It adds a `teneo` mailer with the host and port filled in, and a signed webhook route that tells your application when a message was delivered, bounced or reported as spam.
+
 ## Maintained by Teneo
 
 This crate is maintained by Teneo. Issues and pull requests are welcome.
