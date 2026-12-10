@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Requires Laravel Rust 0.3 (`laravel-rust` and `laravel-rust-queue` 0.3). Applications on Laravel Rust 0.1 stay on smtp-for-laravel 0.1.0.
+
 ## 0.1.0
 
 - First release: an SMTP mail transport for Laravel Rust, with the `smtp` driver and mailer.
